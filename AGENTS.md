@@ -1,3 +1,7 @@
+## Blog publishing
+
+Use the [blog-publishing skill](.agents/skills/blog-publishing/SKILL.md) to draft, revise, illustrate, preview, or release blog content.
+
 ## Development
 
 When starting the dev server, use background mode:
