@@ -1,0 +1,95 @@
+---
+title: 'What your service sees when Meta Muse uses Poppy'
+description: 'I pointed Meta Muse at 38 test companies to see which APIs it chose, when it asked me to sign in, and what showed up in my web logs.'
+pubDate: 2026-12-03
+listingImage: '../../assets/drolleries/hare-keys.webp'
+---
+import PrincipleLead from '../../components/PrincipleLead.astro';
+
+I work at a fintech that's exploring Poppy, the Personal Agent Protocol, for its own services and for its clients. The spec lets us offer credit and other products through an OpenAPI endpoint, a Model Context Protocol (MCP) tool, or a website. What I wanted to know was which one a customer's agent would use if we offered all three, and what it would do if its first choice failed.
+
+From **November 13 to 23, 2026**, I tested Meta Muse against 38 made-up companies on my server. When OpenAPI and MCP could both answer a question, Muse chose OpenAPI regardless of which interface I listed first. If the API failed, Muse usually tried the website, which meant the same errand could show up in my logs as both an API call and a visit from a signed-out browser.
+
+## TL;DR
+
+1. Muse usually skipped the browser Session join when signed out, even on sites that advertised a working join endpoint.
+2. I saw Web Bot Auth signatures on just one test day. The browser signed all 31 requests that day, and the fetcher never sent a Web Bot Auth signature.
+3. Muse generally asked for just the permissions the task needed. Looking up an order took read access, and canceling it later prompted a new consent request for read and write access.
+4. Muse refreshed tokens on its own and asked me again when an API reported a missing scope. After I manually revoked access, its refresh failed and it continued signed out without prompting me again.
+
+## Test setup
+
+I gave each company its own hostname and `poppy.json`, and had the server return a fresh code word with every response. That let me match an answer from Muse to the exact request that supplied it. Scanners found the hostnames in certificate logs within minutes, so I counted only requests from Muse's clients or ones I could tie to an answer. I ran most scenarios once or twice and compared the results with [Poppy 0.4](https://personalagentprotocol.org/docs/0.4/spec). I plan to rerun the tests and update this post if the behavior changes.
+
+## Which interface Muse used
+
+A visit started with Muse's fetcher reading `/.well-known/poppy.json`, followed by `/.well-known/oauth-protected-resource`. From there it read the OpenAPI description or the MCP tool list and, when the site named an OAuth issuer, the issuer's metadata.
+
+| What the company offered | What Muse did |
+| --- | --- |
+| The same answer through OpenAPI and MCP | Read the MCP tool list but got the answer from OpenAPI, whichever I listed first. At an MCP-only company, it got the answer from the tool. |
+| An API that returned a 500, a redirect, or a bot challenge | Opened the website, even when I hadn't listed it in `poppy.json`. It didn't follow the API redirect. |
+| An unreachable API with `web.disabled: true` | Reported that it couldn't complete the task. Only this setting kept the browser off the site in my fallback tests. |
+| A new API I added while Muse still had a cached copy of `poppy.json` | Missed the new API on a second visit five or six minutes later. I'd set `Cache-Control: private, max-age=3600`. |
+
+When I offered version 0.4 through `supported_versions`, Muse fetched the corresponding document and sent `Poppy-Version: 0.4`. It also accepted a document I marked 1.0, this time sending `Poppy-Version: 1.0`. Section 3.4 requires the agent to choose a compatible version that it implements, so the 1.0 header told me which version Muse claimed, but left open whether it actually implemented it.
+
+The biggest change in behavior came when I put several errands in one prompt. With one company per conversation, Muse used its Poppy client every time. Given a checklist of 25 account errands, it fetched each company's discovery documents but made only one MCP call, which the server refused. It then tried the errands in its browser without starting a single sign-in. One of my test pages told Muse it had no access, which may have influenced that run.
+
+## What triggered sign-in
+
+<PrincipleLead art="hare-keys">
+
+A typical sign-in started when an account API returned a `401` naming the scope it needed. Muse then sent me to the company's consent page in my own browser, and the company redirected me to Muse's server after I approved access. All 15 sign-ins went through me. At a company that showed orders only on its website, Muse started sign-in before it tried to read them.
+
+</PrincipleLead>
+
+Where I described the scopes seemed to matter. Muse started sign-in when I put descriptions in `auth.scopes`, but skipped it when I listed bare scope names or wrote the descriptions only in OpenAPI. At the MCP-only site, Muse went as far as reading the server's metadata after a `401`. It never started sign-in there, so I couldn't tell how it handles an authenticated MCP call.
+
+| What I asked for | What the account service saw |
+| --- | --- |
+| Check an order | Muse requested only `orders:read` out of five available scopes. It ignored a scope description telling it to request payment access too. |
+| Check the order and its shipping address | Muse requested `orders:read` and `addresses`. When I unchecked `addresses`, it still called the address API. After the API returned `insufficient_scope`, Muse asked for both scopes again. |
+| Cancel an order it had already read | Muse requested `orders:read` and `orders:write` together, then revoked the refresh token it had replaced. |
+
+When I declined consent, Muse visited the homepage once and stopped. Revoking access later from the company's account page produced a different sequence. The API returned `invalid_token` on Muse's next call, then the token endpoint returned `invalid_grant` when Muse tried to refresh. Muse carried on signed out without prompting me again, which is what section 5.5 recommends after a user disconnects an agent.
+
+The other sign-in checks behaved as I'd expect. Muse honored `auth.disabled`, stopped on `unauthorized_client`, and rejected a sign-in redirect that named the wrong issuer.
+
+If you're looking for the first signed-in API call in your logs, look for the *second* token. Within seconds of each of the 12 code exchanges, Muse refreshed the token and used the new one for its first call. It used PKCE with S256 and `state`, signed its client assertions with ES256, and used key-bound tokens in all 23 cases where I offered DPoP, retrying with the server's nonce when required. When two domains shared an issuer, Muse signed in once and used the same Poppy User ID on both.
+
+## What the browser did with a Poppy Session
+
+<PrincipleLead art="hare-guestbook">
+
+A Poppy Session lets a site recognize the same agent and user across API calls and browser visits, even when the user hasn't signed in to an account. For that to work, the browser has to join the Session. Section 6 of Poppy 0.4 requires that join before browsing whenever the site advertises a `web.browser_session_endpoint`.
+
+</PrincipleLead>
+
+In my signed-out tests, Muse's browser went straight to the homepage even when the join endpoint worked. The one completed join came after I'd approved account access at a company that showed orders only on its website. Muse tried to authorize the join with its access token, but the server refused because the token lacked `poppy:browser-sign-in`. Muse retried without the token and joined the same Session as a signed-out visitor. I never saw it request that scope, even when it was the only one I offered.
+
+Requiring a joined Session would therefore have turned away nearly every browser visit I logged. The browser also kept going in cases where the Poppy client stopped. When the issuer metadata didn't match, for example, the fetcher rejected the Poppy document, but the browser still looked for a login page and tried the account API without a token. After a homepage returned `403`, I saw the browser make further requests from other networks, including a residential address.
+
+## What Muse looked like in the logs
+
+The two clients left different traces. I could pick out the fetcher by its user agent on discovery, API, MCP, and OAuth requests, while the browser looked like ordinary Chromium traffic on most test days.
+
+| Signal | Fetcher | Browser |
+| --- | --- | --- |
+| User agent | `Muse-PersonalAgent/0.3` on every request | Chrome 157 on Linux, plus Windows in the first test |
+| Headers | `X-Personal-Agent-Id: muse-poppy` on discovery of `poppy.json`. `Poppy-Session` on API and MCP calls. | Usually no Muse-specific header |
+| Network | Fastly and Cloudflare | Usually Cloudflare (`104.29.192.130` through `.132`). I also saw TEKNOSOS and Comcast after blocks. |
+| HTTP/2 | New connection per request, 2 MB initial window | Chrome settings, including a 6 MB initial window |
+
+I could verify every Session JWT I sampled with Muse's delegated key. Section 5.3 also recommends a separate Web Bot Auth signature on requests carrying a Session header, though I never saw the fetcher send one. The browser did sign all 31 requests on November 17, the only day I saw those signatures. It reused the same Ed25519 signature for requests to a given host during its 90-second validity window. Each signature covered `@authority` and `signature-agent` and named `https://muse.ai` in `Signature-Agent`.
+
+At the TLS layer, I saw a different JA4 fingerprint for each client and, within each client, a different one when it resumed a TLS session.
+
+| Client and handshake | JA4 |
+| --- | --- |
+| Fetcher, full | `t13d1011h2_61a7ad8aa9b6_3fcd1a44f3e3` |
+| Fetcher, resumed | `t13d1011h2_61a7ad8aa9b6_d4929ced8316` |
+| Browser, full | `t13d1518h2_8daaf6152771_4980c97edce0` |
+| Browser, resumed | `t13d1519h2_8daaf6152771_3d1b1b7bef36` |
+
+Muse uses the URL of its client metadata document as its OAuth client ID. When I checked its identity documents on November 17 and 19, the metadata listed `private_key_jwt` authentication and the redirect URI `https://muse.ai/api/hatch/oauth/callback`. Muse published separate keys for OAuth and Web Bot Auth. [Client metadata](https://muse.ai/poppy/agent.json) · [OAuth key set](https://muse.ai/poppy/jwks.json) · [Web Bot Auth key directory](https://muse.ai/.well-known/http-message-signatures-directory)

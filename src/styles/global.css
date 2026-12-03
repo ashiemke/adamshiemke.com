@@ -731,6 +731,27 @@ sup {
 	text-wrap: pretty;
 }
 
+.prose table {
+	width: 100%;
+	margin: 0 0 1.2em;
+	border-collapse: collapse;
+	font-size: 0.95em;
+	line-height: 1.45;
+	overflow-wrap: anywhere;
+}
+
+.prose :is(th, td) {
+	padding: 0.45em clamp(0.35rem, 1.5vw, 0.75rem);
+	border: 1px solid color-mix(in srgb, var(--rule) 65%, var(--text));
+	text-align: start;
+	vertical-align: top;
+}
+
+.prose thead th {
+	background: var(--surface);
+	border-bottom-width: 2px;
+}
+
 /* Opening line of the post */
 .prose > p:first-child {
 	--lead-lh: 1.45;

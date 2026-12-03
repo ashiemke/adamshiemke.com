@@ -28,8 +28,11 @@ description: 'One-sentence summary'    # required; used for meta tags and RSS
 pubDate: 2026-11-16                    # required; YYYY-MM-DD
 updatedDate: 2026-12-01                # optional
 status: 'Working draft v4'             # optional; label shown near the date
+listingImage: '../../assets/drolleries/knight-snail.webp'  # optional; home-page illustration
 ---
 ```
+
+Resolve `listingImage` relative to the post file. Use `heroImage` for an image at the top of the article. Every post in the content collection publishes when deployed, including posts labeled as drafts or dated in the future.
 
 For a worked example with every feature below, see `src/content/blog/durable-principles-for-agentic-engineering.mdx`.
 
@@ -46,6 +49,7 @@ In an `.mdx` post, import the components at the top of the file from `../../comp
 - `<Sidebar title="…">…</Sidebar>`: a boxed sidebar.
 - `<Example label="…">…</Example>`: a boxed example or prompt.
 - `<PrincipleIndex headings={props.headings} />`: an overview of the post's numbered `## 1. …` sections, linking to each.
+- `<PrincipleLead art="knight-snail">…</PrincipleLead>` pairs a section's opening paragraph with an illustration. Leave a blank line on each side of the Markdown inside the component. The art aligns beside the paragraph on wide screens and appears below it on narrow screens.
 - `<Settings>` with `<Setting name="…" level="High" value={4}>…</Setting>` rows: a panel of named levels with a 5-step meter. A `value` above 5 overflows the meter.
 - `<Signoff>…</Signoff>`: a closing note set apart from the body.
 - `<Drollery art="knight-snail" />`: a marginal drawing that jokes about the section's point. Place it right after the section's opening paragraph. On wide screens it sits in the right margin; on narrower ones it's a small centred picture. Optional `width` and `top` (how far to pull it up beside the heading). Drawings live in `src/assets/drolleries/`, whose README is the brief for drawing new ones.
