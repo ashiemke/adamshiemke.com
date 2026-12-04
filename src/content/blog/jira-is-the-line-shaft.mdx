@@ -1,0 +1,132 @@
+---
+title: 'Jira is the line shaft'
+description: 'The first electric factories put a motor where the steam engine had been and kept everything else. Routing every AI agent through Jira repeats the mistake.'
+pubDate: 2026-12-03
+listingImage: '../../assets/drolleries/eel-motor.webp'
+---
+import Cite from '../../components/Cite.astro';
+import Ref from '../../components/Ref.astro';
+import RefList from '../../components/RefList.astro';
+import Drollery from '../../components/Drollery.astro';
+
+In the mid-1890s, Ponemah Mills, a textile mill in Taftville, Connecticut, replaced its two 350-horsepower steam engines with a new way to deliver power: electricity from a hydroelectric plant upriver. The new motors went in the basement next to the engines they replaced, belted to the same main drive shafts that distributed power laterally through the mill.<Cite n={1} /> This was excitedly written up in magazine articles. The burgeoning field of electrical engineering was seeing real impact in industry. The mill got cheaper power, and continued working as before.
+
+<Drollery art="eel-motor" top="-8rem" />
+
+For roughly thirty years, factories that electrified mostly kept their shafts, and electricity barely showed up in manufacturing productivity. The gains arrived in the 1920s, after factories got rid of the shafts.<Cite n={2} />
+
+I keep seeing the same move with AI. The plan usually has a name like "AI SDLC" or "PDLC automation," and it connects every agent to Jira. An agent picks up a ticket, does the work, posts the result as a comment, and moves the ticket to the next column. Another agent writes test cases into the ticket. A third turns a product manager's rough bullets into a "good story," filling in whichever combination of required fields this project accepts. A fourth generates daily or sprintly progress updates. It feels like being AI-first or AI-enabled or whatever the buzzword of the day is, because there's a new machine in the basement (cloud), but the work moves the way it always did: one ticket, one status, one handoff at a time. The same information flows through the same people, who make the same decisions, and AI turns it in to the same tickets.
+
+Jira is the line shaft.
+
+## TL;DR
+
+1. Electric motors spread through American factories from the 1890s, but manufacturing productivity didn't jump until the 1920s, when factories were rebuilt around a motor on every machine.
+2. Jira, and the workflow built around it, is a transmission system. It moves work between specialists because human attention is scarce. Connecting agents to it keeps every queue and handoff the old setup needed.
+3. Speeding up the work inside a ticket is like cutting the coal bill. Fuel was a few percent of what it cost a factory to make anything.
+4. The unit-drive version gives each agent direct access to the work, lets the record come from the work itself, and lays out the team in the order the work happens. Jira can report on that work without carrying it (if we must keep it).
+
+## How the first electric factories worked
+
+Before electricity, a factory had one(ish) engine. It turned a line shaft that ran the length of the building, and belts came down from the shaft to each machine. The shaft decided the layout. Machines went where they could reach the power, not where the work needed them. Long shafts lost too much power to friction, so factories were built tall instead of wide, with structures heavy enough to carry the shafting overhead. Every shaft turned whenever any machine on it was running, and a broken shaft stopped everything it fed. A large plant had thousands of feet of shafting and belts and thousands of drip oilers, which the machine operators filled and adjusted every day.
+
+<Drollery art="shaft-oiler" />
+
+The shafting was also dangerous and hard to change. Open belts and pulleys ran down into the work area and caught whatever got close, including fingers and arms. Moving or adding a machine meant rerouting belts and sometimes putting up new shafts, so the layout tended to stay the way it was first built.
+
+The first electric drive only changed one thing. In Warren Devine's history of factory power, the only difference between the steam setup and the earliest electric one was the machine that turned the shaft. The countershafts, belts, pulleys, and clutches stayed. Manufacturers saw electricity as a better way to get power to the factory, not yet as a different way to distribute it inside.
+
+That was a sensible decision. The shafts were paid for, everyone knew how to run them, and a motor changed only the front end of the system. The economic historian Paul David points out that an owner could ignore what the old equipment had cost and ask only whether the new motors paid for themselves.<Cite n={2} /> Each retrofit was rational. Together, they kept the old factory in place and working.
+
+The numbers show the lag. In 1899, electric motors supplied less than 5 percent of the mechanical drive in American factories. They passed half in the early 1920s, about four decades after the first central power stations opened. David notes that an observer in 1900 could have said the dynamo was everywhere except the productivity statistics, an echo of Robert Solow's 1987 line about computers: "You can see the computer age everywhere but in the productivity statistics."<Cite n={3} />
+
+## What a motor on every machine changed
+
+The next step was group drive: shorter shafts, each turned by its own motor and feeding a cluster of machines. That helped. An idle group's motor and shafting could be shut off, and a breakdown stopped one group instead of the whole plant. But it was still shafting, and it stayed the most common setup through the First World War.
+
+<Drollery art="squirrel-lathe" />
+
+Unit drive put a motor on each machine and removed the shafts. In the 1890s, most engineers had advised against that for anything but the largest machines, and a motor on every tool was "the extreme view."<Cite n={1} /> Electrical companies first sold motors on coal savings, but fuel was only about 0.5-3 percent of the cost of making a unit of output. Manufacturers soon found that the savings that mattered came from what they could do once the shafts were gone:
+
+- **Layout by the work.** Machines could be arranged in the order the work happened, which cut the time spent moving material between them. With no shafting overhead, buildings could be lighter, single-story, and cranes could run where they were needed.
+- **Tools to the work.** Portable power tools could go to a large workpiece instead of the workpiece going to a machine.
+- **Small failures.** A breakdown only stopped one machine (and you might even have a spare).
+- **Change without shutdown.** A department could be rearranged or expanded without cutting power to the rest of the plant.
+- **Better conditions.** Skylights went where the belts had been, and the air stopped carrying (as much) oily dust.
+
+Devine quotes a 1901 summary of manufacturers' reports: output often rose 20 to 30 percent or more with the same floor space, machines, and workers.
+
+It still took a generation. Old factories had to wear out or become obsolete, because few owners would write off equipment that still ran. Architects and engineers had to learn how to design for unit drive, and machine tools, which had been built with pulleys for shafts, had to be redesigned to take a motor. When manufacturing productivity growth accelerated in the 1920s, David found that the growth in electric motor capacity accounted statistically for about half of the jump. The new factories also wanted different workers: steady, experienced people with more room to use their own judgment.<Cite n={4} />
+
+## Jira is the line shaft
+
+Jira (and the processes built on it, into it, and around it) is a transmission system. It exists because human attention is the scarce resource, and work has to move between specialists who each hold part of it. Teams, sprints, refinement, and standup are all built around it. This is roughly the opposite of the first point of the Agile Manifesto, but that's a different post.
+
+If you've sat through a standup that walks the board, you know how it goes. Three to seven people watch one person click. "Where's the DoD button? Oh, wait, I need to pick the right sprint. Oh, that's not this project, it should be in Green Cube, not Hydra. OK, now what's the test plan?" Every step comes with a 10 to 30 second pause while Jira loads a fresh error message. My current client is one of the better ones, with only 875 custom fields. Even so, on every story I have to tick a "DoR" box. It doesn't say what DoR is or ask me for anything, and I usually forget it. Skill issue, sure. It's still just a box.
+
+<Drollery art="standup-snail" />
+
+Connecting agents to Jira keeps all of that. The agent picks up a ticket, works from its description, and reports back to the ticket. The agents' integrations are forced through the Jira straw, losing context. That's electric line shaft drive: the only difference is what turns the shaft.
+
+Here's what the shafting costs:
+
+- **Every shaft turns.** A one-line fix gets the same ceremony as a feature: a ticket, refinement, an estimate, an assignee, a review, a QA pass, and a status change at each step.
+- **Shafts driving shafts.** At my current client, more and more workflows are being reworked to Jira tickets that can kick off automation, CI included. Editing a config file and pushing it was deterministic, and you could see what happened. Now it's a magical incantation: copy exact strings into Jira fields, then wait for a process with almost no reporting to run on its own schedule (a few minutes... usually).
+- **Power lost in transmission.** A ticket is a lossy summary of what someone wanted. The agent works from a (probably agent-written) summary of conversations, then writes its result back as another summary for the next person or agent. Each step loses something, and the probability it's something important only increases.
+- **Machines placed by the shaft.** Work waits in each column for the next specialist. If an agent finishes in twenty minutes and the ticket then waits three days for PR review before it can move, a faster agent changes almost nothing.
+- **The coal bill.** Writing the code was rarely most of the lead time. On a recent project of mine, development took a week and the release took two months, magic Jira tickets included. Those two months produced one minor bookkeeping change, a pile of largely irrelevant library monkey-patches, and a lot of pipeline noise. An agent that halves the week saves half a week out of nine.
+- **People as belts.** When an agent can only see the ticket, someone has to carry everything else in: the logs, the running system, what the customer actually said. This essentially demands workers act as [meat proxies](/blog/durable-principles-for-agentic-engineering/#4-dont-be-a-meat-proxy) to get the relevant information into the system.
+- **Measuring the shaft.** Counting tickets closed by agents measures how fast the shaft turns, not what the factory makes.
+- **Bolted to the floor.** In a shaft-driven factory, moving a machine meant rerouting belts, so layouts stayed put. Changing a Jira workflow means a request to the Jira admins, and the scheme is often shared with other projects. Every agent wired to a field or a status is one more belt. The more automation hangs off the workflow, the harder it gets to change how the team works, while what agents can do is changing every few months.
+
+<Drollery art="belt-monk" top="-36rem" />
+
+## Why everyone is doing it anyway
+
+The reasons are (locally) good. Jira is where work is visible. Everyone has access, and we don't need to worry about new licenses for tools that bill by usage. Managers can see it, auditors can trace it, and security has already approved it. In a mature business with long lead times, putting agents where the controls already live is the fastest way to get them allowed at all. It only changes the front end, and nobody has to reorganize or think very hard. It's also the smallest project that lets someone declare victory and move on to the next promotable thing. Like the motor in the basement, each step pays for itself.
+
+There's a less polite reason, too. A lot of jobs exist to run the system. I don't want to say anything negative about the people involved here: there are good people, doing their best to make the system they're in run smoothly. But a plan that makes the system unnecessary threatens them, and that has political consequences. An agent in each box doesn't threaten anybody.
+
+The boxes are also easy to automate, because the work was cut into small units with defined inputs and outputs long ago to make "agile" (an essentially humanist philosophy) "scale" (by dehumanizing it as much as possible). An agent can fill a box without anyone having to understand how the whole thing works, and plenty of people would rather not. Workers once fought being cut into those boxes. In 1911, molders at the Watertown Arsenal walked out when one of them refused to work against a stopwatch, and Congress took up a bill to ban stopwatch time study of government workers.<Cite n={5} /> More than a century later, the boxes are so normal that we build agents to fit them.
+
+<Drollery art="dovecote-agents" />
+
+The trap is that it's rational at every step and never adds up to a new factory. David adds a warning that makes it worse for us. A factory building eventually wears out, which forces us to figure out how to build the next one. Even then, some plants kept running electric line shafts into the 1960s.<Cite n={1} /> A company's digital infrastructure doesn't wear out. A Jira workflow will never get old enough to force a redesign. Someone has to decide to do it.
+
+## What unit drive looks like
+
+Unit drive for agents means the work stops flowing through the tracker.
+
+- **Give each agent its own power.** Connect it to the right systems: the repository, a running environment, test data, logs, the source documents, and the people who can make decisions, instead of a ticket that describes them.
+- **Lay out the work in the order it happens.** If one person with an agent can go from intent to a verified change, the columns between them are shafting. Put the person who knows what they want in front of the running result, not a ticket summary of it.
+- **Let the record come from the work.** The code (and commit history), test runs, and files in the repository already say what happened and why. Or at least they can (and should). A tracker can draw progress from those, it doesn't need to be the channel the work travels through.
+- **Approve on evidence, not status.** "Moved to Done" just shows someone clicked a button. Shipped, working software shows the work succeeded (Agile principle 7, for anyone still counting).
+- **Measure lead time.** Count the time from someone wanting something to it working in production, not PRs or tickets (or worse, story points).
+
+I work close to this now. My agents work in a set of local repos with decision records, a access to a CD pipeline\*, and a set of skills and tools to find the necessary context and verify functionality. It's much closer to unit drive than a Jira integration will ever get. It also runs entirely on my identity, with compute on my laptop, because there's no alternative. And the release still took two months.
+
+\*In non-prod. Production deploys still go through the line shaft: a Jira release story that needs sign-offs, a scheduled approval meeting shared with dozens of other releases, and a change ticket whose values get copied by hand into other systems. Some of those steps trigger automation I can't see into, and when it fails, fixing it takes someone with access I don't have.
+
+None of this is a team's call. A team's agents plug into whatever control system the company already has, and that's Jira. Security approved Jira access, not an agent's access to logs, test data, or a running environment, not a durable execution environment. Change management wants a ticket number, and audit evidence is a ticket history. Product, QA, devops and release belong to other departments, and a new tool means a procurement cycle. A team that tries unit drive runs into every one of these.
+
+This is a job for the people who own those controls: security, risk and compliance, change management, platform engineering, and the executives who fund them. Give agents a governed path to the systems the work touches. Accept the work's own record (commits, test runs, deploy logs) as audit evidence. Let a change approval point at a pull request instead of a ticket. Until that happens, every team will connect its agent to Jira, because nothing else is allowed.
+
+## Build the new factory
+
+The productivity gains from electricity didn't come from replacing steam engines with electric motors. They came from people who learned to design factories that assumed every machine had its own, and from the new buildings they put up.
+
+If you're building your company's PDLC automation, ask this about each step: if everyone had a capable agent with direct access to the work, would this step exist? If it exists only so the ticket can move, it's shafting, and putting an agent on it just spins the shaft faster.
+
+Keep Jira as a gauge on the wall if you want. Take it out of the drivetrain.
+
+<Drollery art="gauge-wall" />
+
+## Sources
+
+<RefList>
+<Ref n={1}>Warren D. Devine Jr., [From Shafts to Wires: Historical Perspective on Electrification](https://www.cambridge.org/core/journals/journal-of-economic-history/article/from-shafts-to-wires-historical-perspective-on-electrification/500078D9B4764BA1109A7967437CF226), *Journal of Economic History* 43, no. 2 (June 1983): 347–372. The source for how line shaft, group, and unit drive worked, the Taftville mill, fuel's share of production cost, the 1901 output reports, engineers' early doubts about unit drive, and plants that kept line shafts into the 1960s.</Ref>
+<Ref n={2}>Paul A. David, "The Dynamo and the Computer: An Historical Perspective on the Modern Productivity Paradox," *American Economic Review* 80, no. 2 (May 1990): 355–361. The source for the diffusion figures, the economics of retrofitting, the 1920s productivity acceleration, and the point that information structures don't wear out.</Ref>
+<Ref n={3}>Robert M. Solow, "We'd Better Watch Out," *New York Times Book Review*, July 12, 1987, p. 36.</Ref>
+<Ref n={4}>Paul A. David and Gavin Wright, [General Purpose Technologies and Productivity Surges: Historical Reflections on the Future of the ICT Revolution](https://econwpa.ub.uni-muenchen.de/econ-wp/eh/papers/0502/0502002.pdf), in *The Economic Future in Historical Perspective*, ed. Paul A. David and Mark Thomas (Oxford University Press for the British Academy, 2003). The source for what the 1920s factory wanted from its workers.</Ref>
+<Ref n={5}>Hugh G. J. Aitken, [Scientific Management in Action: Taylorism at Watertown Arsenal, 1908–1915](https://muse.jhu.edu/book/34265) (Princeton University Press, 1985; first published 1960). The source for the 1911 strike.</Ref>
+</RefList>
