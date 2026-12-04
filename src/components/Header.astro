@@ -45,14 +45,6 @@ const isReadme = path.startsWith('/readme');
 		button?.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
 	}
 
-	function saved() {
-		try {
-			return localStorage.getItem('theme');
-		} catch {
-			return null;
-		}
-	}
-
 	if (button) {
 		button.hidden = false;
 		apply(root.dataset.theme === 'dark' ? 'dark' : 'light');
@@ -62,10 +54,6 @@ const isReadme = path.startsWith('/readme');
 				localStorage.setItem('theme', next);
 			} catch {}
 			apply(next);
-		});
-		// Until the reader picks a theme, follow the system setting as it changes.
-		matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-			if (!saved()) apply(e.matches ? 'dark' : 'light');
 		});
 	}
 </script>

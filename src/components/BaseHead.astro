@@ -18,22 +18,18 @@ const fullTitle = title === SITE_TITLE ? title : `${title} · ${SITE_TITLE}`;
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="light" />
 <script is:inline>
-	// Apply the reader's saved theme (or the system one) before first paint, so there's no flash.
+	// Apply the reader's saved theme (light by default) before first paint, so there's no flash.
 	(() => {
 		let theme;
 		try {
 			theme = localStorage.getItem('theme');
 		} catch {}
-		if (theme !== 'light' && theme !== 'dark') {
-			theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-		}
-		document.documentElement.dataset.theme = theme;
+		document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light';
 	})();
 </script>
-<meta name="theme-color" content="#f4ecda" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#231e18" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#f4ecda" />
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
